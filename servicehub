@@ -1,0 +1,441 @@
+Hi sir, I'm Navaneeth. I recently graduated in Information Technology from Malla Reddy College of Engineering and Technology.
+
+I have hands-on experience with Python, JavaScript, React, Django, FastAPI and MySQL. I've also been exploring Generative AI and technologies like LLMs, RAG and vector databases through my projects.
+
+One of my major projects is Service Hub, a full-stack marketplace application where I used Django for backend development and MySQL for database operations.
+
+Another project is TaskFlow, a project management application where multiple users can collaborate and manage tasks.
+
+I've also built an AI FinOps Guardrail Proxy, which focuses on reducing unnecessary LLM API calls through semantic caching, model routing and repeated-request detection.
+
+Through these projects, I've gained practical experience in full-stack development, API integration, database management and AI-powered applications.
+
+I'm looking forward to applying these skills and learning more by working on real-world projects.
+
+-------------------------------------------explain [roject-------------------------------------------
+Service Hub is a full-stack marketplace application where users can browse different services and book the services they need.
+
+I used React for the frontend to build the user interface, display available services and handle user interactions.
+
+For the backend, I used Django to handle authentication, business logic and API requests. I also used Django ORM to interact with the MySQL database.
+
+First, users register and log in. I used password hashing to securely store user credentials.
+
+After logging in, users can browse available services and view details such as descriptions and prices. When they select a service, they are taken to the booking page, where they provide their contact details and booking information.
+
+I used Django REST Framework to create REST APIs, which allow the React frontend to communicate with the Django backend
+
+The booking request is sent from React to the Django backend, which validates the data and stores the booking in MySQL.
+
+The application mainly has three tables: Users, Services and Bookings. The Bookings table maintains references to both the user and the selected service through foreign keys.
+
+---------------------------------------------------Object-Relational Mapping--------------------------------------------------------------------------------
+
+ORM stands for Object-Relational Mapping. The main purpose of ORM is to interact with the database without writing raw SQL queries. Instead, we can use Python code to perform operations like creating, retrieving, updating and deleting records.
+
+For example, in Django, we can use User.objects.all() to retrieve all users. Django ORM converts this Python code into the corresponding SQL query and executes it against the database.
+
+It makes database operations easier to write and maintain.
+
+----------------------------------------------makemigrations and migrate --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+makemigrations is used to detect changes made to Django models and create migration files based on those changes.
+
+migrate is used to apply those migration files to the database, so the actual database schema gets updated
+
+-------------------------------------------------primary key and foreign key---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+A primary key is a column that uniquely identifies each record in a table. It cannot contain duplicate or NULL values.
+
+A foreign key is a column in one table that references a primary key in another table. It is used to establish relationships between two tables and maintain referential integrity."
+Example from your Service Hub project
+- Users table: user_id is the primary key.
+- Services table: service_id is the primary key.
+
+---------------------------------get post put patch delete------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+GET and POST are HTTP methods used to communicate with the server.
+- GET: Used to retrieve data from the server. It generally does not modify server data.
+- POST: Used to send data to the server, usually to create a new resource.
+For example, in my Service Hub project, GET is used to fetch available services, and POST is used when a user submits a booking
+
+PUT and PATCH are HTTP methods used to update resources.
+- PUT: Used to replace the entire resource.
+- PATCH: Used to update only specific fields of a resource.
+For example, if a user's name, email and phone number are stored in the database:
+- PUT can send all three fields to replace the resource.
+- PATCH can update only the email address without changing the other fields."
+Remember: DELETE is a separate HTTP method used to permanently delete a resource
+
+----------------------------------------authentication and authorization--------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Authentication is the process of verifying a user's identity. For example, when a user logs in, the application checks whether the entered credentials are valid.
+Authorization determines what an authenticated user is allowed to access or perform within the application.
+For example, in a project management application, an admin can delete tasks, whereas a normal member may only be allowed to update tasks.
+
+---------------------------------------------------------JSON Web Token-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+JWT stands for JSON Web Token. It is used for securely transmitting information between the client and server.
+When a user successfully logs in, the backend generates a signed JWT containing information such as the user's ID.
+The token is sent to the frontend. For subsequent API requests, the frontend sends the token in the Authorization header using the Bearer scheme.
+The backend verifies the token's signature and expiration. If it is valid, the user can access the protected resources based on their permissions
+
+----------------------------------------------session-based authentication and JWT authentication ----------------------------------------------------------------------------------------------------------------
+
+Both session-based authentication and JWT authentication are used to authenticate users.
+In session-based authentication, after successful login, the backend creates a session and stores the session information on the server. It sends a session ID to the frontend. For subsequent requests, the frontend sends that session ID, and the backend verifies it.
+In JWT authentication, the backend generates a signed token after successful login and sends it to the frontend. The frontend sends this token with every subsequent request. The backend verifies the token's signature and expiration.
+In session-based authentication, the server maintains the user's session, whereas in JWT authentication, the token itself carries signed information that the server can verify.
+
+--------------------------------------------Cross-Origin Resource Sharing----------------------------------------------------------------------------------------------------------------------------
+CORS stands for Cross-Origin Resource Sharing. It is a browser security mechanism that controls whether a frontend application can access resources from a different origin.
+For example, in my project, the React frontend runs on port 5173, and the Django backend runs on port 8000. Since they run on different ports, they are considered different origins.
+To allow communication between them, I configured CORS in Django using the django-cors-headers package and added the React frontend URL to CORS_ALLOWED_ORIGINS in settings.py.
+
+----------------------------------------------------- MVT architecture-----------------------------------------------------------------------------------------------------------------------------------------------
+Django follows the MVT architecture, which stands for Model, View and Template.
+1. Model: Handles the database structure and operations. It uses Django ORM to perform CRUD operations.
+2. View: Handles the application logic. It receives requests, interacts with models and returns responses.
+3. Template: Handles the presentation layer. It uses HTML to display dynamic content to users.
+These three components work together to separate database operations, business logic and presentation
+
+-----------------------------------------models.py, views.py and urls.py in Django------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1. models.py: Defines the database models and fields. It helps us interact with the database using Django ORM.
+2. views.py: Contains the application logic. It receives requests, processes data, interacts with models and returns responses.
+3. urls.py: Maps URL patterns to their corresponding view functions or classes. It decides which view should handle a particular request."
+Example from Service Hub
+- models.py → User, Service and Booking models.
+- views.py → Handles service listing and booking requests.
+- urls.py → Maps /services/ and /bookings/ to their respective views.
+Remember: URLs connect the incoming request to the correct view.
+--------------------------------------------Serializers in Django REST Framework----------------------------------------------------------------------------------------------------------------------------------
+Serializers in Django REST Framework are used to convert complex data types, such as Django model instances and querysets, into JSON format so that the frontend can understand them.
+They also convert incoming JSON data into Python objects and validate the data before saving it to the database.
+
+For example, in my Service Hub project, when a user submits booking details from React, the serializer validates the incoming data before it is saved."
+Easy way to remember
+- Python/model data → JSON: Serialization.
+- JSON → Python data: Deserialization.
+- Checking whether incoming data is valid: Validation
+------------------------------------------APIView and @api_view--------------------------------------------------------------------------------------------------------------------------------------------
+Both APIView and @api_view are used to build API endpoints in Django REST Framework.
+- APIView: A class-based approach. We define HTTP methods like GET, POST, PUT and DELETE as class methods.
+- @api_view: A decorator used with function-based views. It specifies which HTTP methods the function can accept
+
+APIView
+from rest_framework.views import APIView
+from rest_framework.response import Response
+class ServiceView(APIView):
+    def get(self, request):
+        return Response({"message": "Services list"})
+
+@api_view
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+@api_view(['GET'])
+def service_list(request):
+    return Response({"message": "Services list"})
+
+
+---------------------------------------------------Middleware in Django------------------------------------------------------------------------------------------------------------------
+
+Middleware in Django is a layer that sits between the incoming request and the view. It processes the request before it reaches the view and can also process the response before sending it back to the client.
+It works like a security checkpoint.
+
+Django provides several built-in middlewares, such as:
+1. SecurityMiddleware – Handles security-related protections.
+2. SessionMiddleware – Manages user sessions.
+3. AuthenticationMiddleware – Identifies the logged-in user.
+We can also create custom middleware based on our application requirements
+
+---------What happens when a user enters a URL in the browser in a Django application? Explain the request-response flow---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+When a user enters a URL in the browser, the request first reaches the Django server.
+1. Django checks the URL against the URL patterns defined in urls.py.
+2. If a matching URL is found, Django calls the corresponding view.
+3. The view processes the request and interacts with the model if database operations are required.
+4. The view returns a response to the browser.
+5. If no matching URL is found, Django returns a 404 Not Found error.
+
+Browser sends request
+Django URL dispatcher (urls.py)
+View (views.py)
+Model / Database (if needed)
+Response sent to browser
+-------------------------------------Django and Django REST Framework---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Django is a high-level Python web framework used to build web applications. It provides features like ORM, authentication, middleware and security.
+Django REST Framework is a toolkit built on top of Django, mainly used to build REST APIs. 
+It provides features like serializers, API views and authentication, which make API development easier and reduce the amount of manual code.
+
+In my Service Hub project, I used Django for backend development and DRF to create REST APIs for communication between React and Django
+---------------------------------------------Both select_related() and prefetch_related()------------------------------------------------------------------------------------------------------
+Both select_related() and prefetch_related() are used to reduce unnecessary database queries and improve performance.
+- select_related(): Uses SQL JOIN to fetch related objects in a single query. It is mainly used for ForeignKey and OneToOne relationships.
+- prefetch_related(): Fetches related objects using separate queries and combines them in Python. It is mainly used for ManyToMany and reverse ForeignKey relationships
+
+--------------------------------------get() and filter()----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+get() is used to retrieve a single object that matches a condition. If no object is found or multiple objects match, Django raises an exception.
+filter() is used to retrieve multiple objects that match a condition. It returns a QuerySet, even if only one or zero objects match.
+# Retrieves one user
+User.objects.get(id=1)
+# Retrieves all users matching the condition
+User.objects.filter(is_active=True)
+
+------------------------------------What is the difference between on_delete=models.CASCADE and on_delete=models.PROTECT in Django-----------------------------------------------------------------
+CASCADE automatically deletes related records when the referenced record is deleted. Whereas PROTECT prevents deletion of the referenced record if related records exist.
+
+on_delete=models.CASCADE
+If the referenced parent record is deleted, Django also deletes the related child records.
+Example:
+- A user has 3 bookings.
+- If that user is deleted, all 3 bookings are also deleted.
+on_delete=models.PROTECT
+
+It prevents deleting the parent record if related child records exist.
+Example:
+- A service has existing bookings.
+- If someone tries to delete that service, Django raises a ProtectedError
+
+------------------------------------------------null=True and blank=True--------------------------------------------------------------------------------------------------------------------------------
+null=True is related to database storage, whereas blank=True is related to validation. 
+Null allows the database field to store NULL values, and blank allows the field to be empty during validation
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Code	Meaning	When it occurs
+200	OK	Request successful. Example: Fetching services.
+201	Created	New resource successfully created. Example: Booking created.
+400	Bad Request	Invalid data sent by the user.
+401	Unauthorized	User is not authenticated or has invalid credentials.
+403	Forbidden	User is authenticated but doesn't have permission.
+404	Not Found	Requested resource doesn't exist.
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+In my Service Hub project, React communicates with the Django backend through REST APIs built using Django REST Framework.
+When a user performs an action, such as submitting a booking form, React sends an HTTP POST request containing the booking details to the Django API endpoint.
+The Django backend receives the request, validates the data using serializers, processes the booking and stores it in the MySQL database using Django ORM.
+Finally, Django sends a JSON response back to React, and React displays the appropriate success or error message
+
+
+-----------------------------------------------------------contribution---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+"Sir, I was involved in both frontend and backend development of the Service Hub project. On the frontend, I used React to build the user interface, where users can register, log in, browse available services, and submit bookings.
+On the backend, I used Django and Django REST Framework to develop REST APIs, handle user authentication, validate booking details, and manage service and booking data. I also worked with MySQL for database management using Django ORM.
+My main responsibility was connecting the frontend and backend and making sure the complete booking flow worked properly, from selecting a service to successfully saving the booking in the database."
+
+------------------------------------------------connected the React frontend with the Django backend ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Sir, I connected the React frontend with the Django backend using REST APIs developed with Django REST Framework.
+Whenever a user performs an action, such as submitting a booking, React sends an HTTP request to the backend API using Axios or Fetch. The request contains the required data in JSON format.
+On the Django side, the API receives the request, and the serializer validates the data. If the data is valid, Django ORM saves it into the MySQL database. Then the backend sends a JSON response back to React, and React displays the success or error message to the user
+
+-----------------------------------challenges---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+challeneg 1
+One of the main challenges I faced was maintaining proper relationships between the database tables.
+In my Service Hub project, I used three main tables: Users, Services, and Bookings.
+The challenge was ensuring that every booking was correctly associated with the user who created it and the service they selected.
+To solve this, I used primary keys and foreign keys. The Booking table contains a user ID and service ID as foreign keys, referencing the respective Users and Services tables.
+This helped maintain data consistency and ensured that each booking was linked to the correct user and service.
+challeneg 2
+Problem: One challenge was ensuring that a booking was linked to an existing service. Although users select services from the frontend, the frontend sends the service ID internally to the backend.
+Solution: I used Django REST Framework serializer validation to verify whether the selected service exists before creating the booking.
+Result: This prevents bookings from being created with invalid service references and maintains data consistency.
+-----------------------------------why not templates instead of react----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Sir, Django templates are useful for rendering dynamic HTML pages directly from the backend. However, I chose React because I wanted to build a more interactive and component-based user interface.
+React allows me to create reusable components, manage UI state, and update parts of the page without reloading the entire page.
+Also, by using React with Django REST Framework, I could separate frontend and backend responsibilities. Django handles business logic and APIs, while React handles the user interface.
+That's why I preferred React over Django templates for this project.
+
+
+8. What happens when a user clicks Book Now?
+When a user clicks the Book Now button, React collects the required booking details, including the selected service ID and user information.
+React sends an HTTP POST request to the Django REST Framework API.
+On the backend, the serializer validates the incoming data and checks whether the selected service exists.
+If the data is valid, Django ORM creates a booking record in the MySQL database, linking it to the respective user and service using foreign keys.
+Finally, the backend returns a JSON response, and React displays a booking confirmation or an appropriate error message.
+
+9. How did you design the database?
+I used MySQL as the database and Django ORM to manage database operations.
+I designed three main tables: Users, Services, and Bookings.
+The Users table stores user information, and the Services table stores available service details such as service name, description, and price.
+The Bookings table stores booking details and contains foreign keys referencing the Users and Services tables.
+This creates relationships between the tables and ensures that every booking is associated with the correct user and service.
+I used primary keys to uniquely identify records and foreign keys to maintain referential integrity.
+
+10. How did you implement authentication?
+I implemented user authentication using Django's built-in authentication system.
+When a user registers, the password is securely hashed before being stored in the database. I never store passwords as plain text.
+During login, Django verifies the submitted credentials against the stored user information.
+If the credentials are valid, the user is authenticated and allowed to access protected features of the application.
+I also used authentication checks on the backend to ensure that only authenticated users can perform actions such as creating bookings.
+
+11. How did you handle API errors and validation?
+I handled API validation using Django REST Framework serializers.
+Before saving data, the serializer validates the incoming request, including required fields and whether the selected service exists.
+If the data is valid, the booking is saved in the database.
+If the data is invalid, the backend returns an appropriate error response, such as a 400 Bad Request, along with validation details.
+On the React side, I use the API response to display appropriate success or error messages to the user.
+
+12. What improvements would you make to this project?
+If I get an opportunity to improve this project, I would add several features.
+First, I would implement a separate dashboard for service providers so they can manage their services and bookings.
+Second, I would add online payment integration so users can pay directly through the application.
+Third, I would implement booking status tracking, allowing users to check whether their bookings are pending, confirmed, or completed.
+Finally, I would improve the testing and deployment process to make the application more reliable and production-ready.
+These improvements would make the application more complete and useful for real-world scenarios.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
