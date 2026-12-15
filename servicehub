@@ -286,7 +286,91 @@ These improvements would make the application more complete and useful for real-
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+Django project creation – step by step
+1. Create a folder
+mkdir myproject
+cd myproject
 
+
+2. Create virtual environment
+python -m venv venv
+
+
+3. Activate virtual environment (Windows)
+venv\Scripts\activate
+
+
+4. Install Django and DRF
+pip install django djangorestframework
+
+
+5. Create Django project
+django-admin startproject config .
+
+
+6. Create an app
+python manage.py startapp tasks
+
+
+7. Register the app
+In config/settings.py:
+INSTALLED_APPS = [    # Existing apps    'rest_framework',    'tasks',]
+
+
+8. Create models
+In tasks/models.py:
+from django.db import modelsclass Task(models.Model):    title = models.CharField(max_length=100)    completed = models.BooleanField(default=False)
+
+
+9. Create migrations
+python manage.py makemigrations
+python manage.py migrate
+
+
+10. Create serializer
+Create tasks/serializers.py:
+from rest_framework import serializersfrom .models import Taskclass TaskSerializer(serializers.ModelSerializer):    class Meta:        model = Task        fields = '__all__'
+
+
+11. Create API view
+In tasks/views.py:
+from rest_framework import viewsetsfrom .models import Taskfrom .serializers import TaskSerializerclass TaskViewSet(viewsets.ModelViewSet):    queryset = Task.objects.all()    serializer_class = TaskSerializer
+
+
+12. Create app URLs
+Create tasks/urls.py:
+from rest_framework.routers import DefaultRouterfrom .views import TaskViewSetrouter = DefaultRouter()router.register('tasks', TaskViewSet)urlpatterns = router.urls
+
+
+13. Connect app URLs to project
+In config/urls.py:
+from django.contrib import adminfrom django.urls import path, includeurlpatterns = [    path('admin/', admin.site.urls),    path('api/', include('tasks.urls')),]
+
+
+14. Run the server
+python manage.py runserver
+
+
+Project ready
+Open:
+
+http://127.0.0.1:8000/api/tasks/
+
+You can test GET, POST, PUT, PATCH and DELETE using the DRF browsable API.
+Remember the order for interviews
+Django setup flow
+1. Create project folder
+2. Create virtual environment
+3. Install Django
+4. Create project
+5. Create app
+6. Register app in settings
+7. Create models
+8. Make and apply migrations
+9. Create serializers
+10. Create views
+11. Configure URLs
+12. Run server
 
 
 
